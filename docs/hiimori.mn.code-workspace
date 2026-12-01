@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"path": "../hiimori.mn"
+		},
+		{
+			"path": ".."
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "hiimori.mn"
+	}
+}

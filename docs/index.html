@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="mn" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Хийморь орон нутгийн ачаа тээш">
+  <title>Хийморь</title>
+  <link rel="stylesheet" href="./css/main.css">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./js/fontawesomeall.min.js"></script>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <div id="navbar"></div>
+  <main id="app">
+    <section id="overview-page" class="page-section" hidden></section>
+    <section id="track-page" class="page-section" hidden></section>
+    <section id="calculation-page" class="page-section" hidden></section>
+    <section id="directions-page" class="page-section" hidden></section>
+    <section id="news-page" class="page-section" hidden></section>
+    <section id="contact-page" class="page-section" hidden></section>
+  <section id="admin-page" class="page-section" hidden>
+    <section id="login-panel" class="panel login" hidden>
+      <h1>Ажилтны нэвтрэх хэсэг</h1>
+      <form id="login">
+        <label>Нууц үг<input type="password" name="password" autocomplete="current-password" required></label>
+        <button type="submit">Нэвтрэх →</button>
+      </form>
+      <p id="login-feedback" class="feedback" aria-live="polite"></p>
+    </section>
+    <section id="dashboard" hidden>
+      <p class="eyebrow"><span></span> АЖИЛТНЫ ХЭСЭГ</p>
+      <h1>Ачааны бүртгэл</h1>
+      <div class="dashboard">
+        <section class="panel">
+          <h2>Шинэ ачаа</h2>
+          <form id="register">
+            <label>Ачааны төрөл<select name="direction"><option value="outgoing">Орон нутаг руу явах</option><option value="incoming">Орон нутгаас ирэх</option></select></label>
+            <label>Бүртгүүлэх утасны дугаар<input name="phone" type="tel" inputmode="numeric" placeholder="9911 2233" maxlength="20" required></label>
+            <div class="pair"><label>Аймаг<input name="province" maxlength="80" required></label><label>Сум<input name="district" maxlength="80" required></label></div>
+            <label>Ачааны нэр<input name="description" maxlength="80" required></label>
+            <label>Тээврийн төлбөр (₮)<input name="fee" type="number" min="0" max="100000000" step="1" required></label>
+            <button type="submit">Ачаа бүртгэх +</button>
+          </form>
+          <p id="register-feedback" class="feedback" aria-live="polite"></p>
+        </section>
+        <section>
+          <div class="list-header"><h2>Бүртгэлтэй ачаа</h2><label>Утсаар шүүх<input id="filter" type="tel" placeholder="Утасны дугаар"></label></div>
+          <p id="list-feedback" class="feedback" aria-live="polite"></p>
+          <div id="cargo-list" class="results"></div>
+        </section>
+      </div>
+    </section>
+  </section>
+
+    <section id="not-found-page" class="page-section" hidden></section>
+  </main>
+  <div id="footer"></div>
+</body>
+</html>
