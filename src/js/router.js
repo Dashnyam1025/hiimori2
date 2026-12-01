@@ -5,6 +5,10 @@ export function startRouter(routes) {
   function render() {
     const path = location.hash.slice(1) || (location.pathname === '/admin' ? '/admin' : '/overview');
     const normalized = path === '/' ? '/overview' : path;
+    if (location.hostname.endsWith('.github.io') && ['/admin', '/search'].includes(normalized)) {
+      location.replace('https://hiimori-cargo.auroravole512.chatgpt.site/#' + normalized);
+      return;
+    }
     const route = Object.hasOwn(routes, normalized) ? routes[normalized] : routes['*'];
     document.querySelectorAll('.page-section').forEach((view) => {
       view.hidden = view.id !== route.view;
@@ -27,3 +31,4 @@ export function startRouter(routes) {
   window.addEventListener('languagechange', render);
   render();
 }
+
